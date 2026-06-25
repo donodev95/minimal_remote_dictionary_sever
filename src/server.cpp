@@ -49,9 +49,14 @@ namespace {
     }
 
     Socket acceptClient(int serverFd) {
+        /* 
+        - Acept client connection request (pull request out of listening Fd).
+        - Assign a Socket to that client connection.
+        - Log new connection accepted.
+        */
         sockaddr_in clientAddress = {};
         socklen_t clientAddressLength = sizeof(clientAddress); 
-        // Tell accept how big of the buffer for client address is. Accept the client request and create a new socket for that client.
+        // Accept & Assign
         const int clientFd = accept( 
             serverFd,
             reinterpret_cast<sockaddr*>(&clientAddress),
@@ -73,7 +78,14 @@ namespace {
         }
         return Socket{clientFd};
     }
+
     void handleClient(int clientFd) {
+        /* 
+        - Read client Message.
+        - Perform business logic ...
+        - Generate a response.
+        - Write response.
+        */
         std::array<char, kBufferSize> readBuffer{};
         const ssize_t byteRead = read(
             clientFd,

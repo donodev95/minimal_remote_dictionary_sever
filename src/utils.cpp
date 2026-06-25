@@ -8,3 +8,12 @@ void logMessage(std::string_view message) {
 void throwSystemError(std::string_view message) {
     throw std::runtime_error(std::string(message) + ": " + std::strerror(errno));
 }
+
+int readFull() {
+    
+    return 0;
+}
+
+int writeAll() {
+    return 0;
+}
